@@ -49,7 +49,7 @@ const App = () => {
         words.forEach((word) => {
           const clean = word
             .toLowerCase()
-            .replace(/[.,\/#!$%^&\*;:{}=\-_`~()]/g, "");
+            .replace(/[.,/#!$%^&\*;:{}=\-_`~()]/g, "");
 
           const wordContainer = document.createElement("div");
           wordContainer.classList = "word";
@@ -128,7 +128,7 @@ const App = () => {
                     (1 - textRevealThreshold)
                   : 0;
 
-                  wordText.style.opacity = Math.pow(textRevealProgress, 0.5);
+              wordText.style.opacity = Math.pow(textRevealProgress, 0.5);
             } else {
               const reverseProgress = (progress - 0.7) / 0.3;
               word.style.opacity = 1;
@@ -136,15 +136,37 @@ const App = () => {
 
               const reverseOverlapWords = 5;
               const reverseWordStart = index / totalWords;
-              const reverseWordEnd = reverseWordStart + reverseOverlapWords / totalWords;
+              const reverseWordEnd =
+                reverseWordStart + reverseOverlapWords / totalWords;
 
               const reverseTimelineScale =
                 1 /
                 Math.min(
-                  1, (totalWords - 1) / totalWords + reverseOverlapWords / totalWords
+                  1,
+                  (totalWords - 1) / totalWords +
+                    reverseOverlapWords / totalWords
                 );
 
-                const reverseAdjustedStart = reverseWordStart * reverseTimelineScale;
+              const reverseAdjustedStart =
+                reverseWordStart * reverseTimelineScale;
+              const reverseAdjustedEnd = reverseWordEnd * reverseTimelineScale;
+              const reverseDuration = reverseAdjustedEnd - reverseAdjustedStart;
+
+              const reverseWordProgress =
+                reverseProgress <= reverseAdjustedStart
+                  ? 0
+                  : reverseProgress >= reverseAdjustedEnd
+                  ? 1
+                  : (reverseProgress - reverseAdjustedStart) / reverseDuration;
+
+              if (reverseWordProgress > 0) {
+                wordText.style.opacity =
+                  targetTextOpacity * (1 - reverseWordProgress);
+                  word.style.backgroundColor = `rgba(${wordHighlightBgColor}.  ${reverseWordProgress})`;
+              }else {
+                wordText.style.opacity = targetTextOpacity;
+                word.style.backgroundColor = `rgba(${wordHighlightBgColor}, 0)`;
+              }
             }
           });
         },
