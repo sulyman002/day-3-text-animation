@@ -1,9 +1,155 @@
 @import "tailwindcss";
 
-
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
+}
 
+body {
+  background-color: #141414;
+  color: white;
+}
+
+section {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  padding: 2em;
+  overflow: hidden;
+}
+
+.copy-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 2rem;
+}
+
+.copy-container h1 {
+  width: 70%;
+  color: #141414;
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hero .copy-container {
+  background: #fe6d38;
+}
+.cta .copy-container {
+  background: #c6fe69;
+}
+.outro .copy-container {
+  background: #7a78ff;
+}
+
+.about .copy-container,
+.features .copy-container {
+  border: 0.15rem dashed rgb(60, 60, 60);
+}
+
+.animate-text {
+  width: 60%;
+}
+
+.animate-text p {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 900;
+  list-style: 1;
+}
+
+.animate-text .word {
+  display: inline-block;
+  position: relative;
+  margin-right: 0.2rem;
+  margin-bottom: 0.2rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 2rem;
+  will-change: background-color, opacity;
+}
+
+.animate-text .word .keyword-wrapper {
+  margin: 0 0.4rem 0.2rem 0.2rem;
+}
+
+.animate-text .word span {
+  position: relative;
+}
+
+.animate-text .word span.keyword {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2rem;
+  padding: 0.1rem 0;
+  color: #141414;
+}
+
+.animate-text .word span.keyword::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% + 1rem);
+  height: calc(100% + 0.4rem);
+  background-color: #fff;
+  border-radius: 2rem;
+  z-index: -1;
+}
+
+.animate-text .word span.keyword.Frontend::before,
+.animate-text .word span.keyword.Engineer::before,
+.animate-text .word span.keyword.JavaScript::before,
+.animate-text .word span.keyword.Next.js::before,
+.animate-text .word span.keyword.Node.js::before {
+  background-color: #7a78ff;
+}
+
+.animate-text .word span.keyword.Federal::before,
+.animate-text .word span.keyword.University::before,
+.animate-text .word span.keyword.Technology::before,
+.animate-text .word span.keyword.TypeScript::before {
+  background-color: #fe6d38;
+}
+
+.animate-text .word span.keyword.TypeScript::before {
+  background-color: #c6fe69;
+}
+
+.animate-text .word,
+.animate-text .word span {
+  opacity: 0;
+}
+
+@media (max-width: 1000px) {
+  .copy-container h1 {
+    width: 90%;
+    font-size: 2rem;
+  }
+
+  .animate-text {
+    width: 90%;
+  }
+
+  .animate-text p {
+    font-size: 1.25rem;
+  }
+
+  .animate-text .word {
+    margin-right: 0.1rem;
+    margin-bottom: 0.15rem;
+    padding: 0.1rem 0.2rem;
+  }
+
+  .animate-text .word.keyword-wrapper {
+    margin: 0 0.2rem 0.1rem 0.1rem;
+  }
 }
