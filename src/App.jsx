@@ -36,7 +36,7 @@ const App = () => {
     ];
 
     paragraphRef.current.forEach((container) => {
-      if (!container) return;
+      // if (!container) return;
 
       const paragraphs = container.querySelectorAll("p");
 
@@ -46,25 +46,26 @@ const App = () => {
 
         paragraph.innerHTML = "";
 
-        words.forEach((word) => {
-          const clean = word
-            .toLowerCase()
-            .replace(/[.,/#!$%^&\*;:{}=\-_`~()]/g, "");
+        // words.forEach((word) => {
+        //   if (word.trim()) {
+        //     const wordContainer = document.createElement("div");
+        //     wordContainer.className = "word";
 
-          const wordContainer = document.createElement("div");
-          wordContainer.classList = "word";
+        //     const wordText = document.createElement("span");
+        //     wordText.textContent = word;
 
-          const wordText = document.createElement("span");
-          wordText.textContent = word;
+        //     const normalizedWord = word
+        //       .replace(/[.,!?;:()]/g, "")
+        //       .toLowerCase();
+        //     if (keywords.includes(normalizedWord)) {
+        //       wordContainer.classList.add("keyword-wrapper");
+        //       wordText.classList.add("keyword", normalizedWord);
+        //     }
 
-          if (keywords.includes(clean)) {
-            wordContainer.classList.add("keyword-wrapper");
-            wordText.classList.add("keyword");
-          }
-
-          wordContainer.appendChild(wordText);
-          paragraph.appendChild(wordContainer);
-        });
+        //     wordContainer.appendChild(wordText);
+        //     paragraph.appendChild(wordContainer);
+        //   }
+        // });
       });
     });
 
@@ -106,7 +107,9 @@ const App = () => {
 
               const adjustedStart = wordStart * timelineScale;
               const adjustedEnd = wordEnd * timelineScale;
+
               const duration = adjustedEnd - adjustedStart;
+
               const wordProgress =
                 revealProgress <= adjustedStart
                   ? 0
@@ -117,34 +120,33 @@ const App = () => {
               word.computedStyleMap.opacity = wordProgress;
 
               const backgroundFadeStart =
-                wordProgress > 0.9 ? (wordProgress - 0.9) / 0.1 : 0;
+                wordProgress >= 0.9 ? (wordProgress - 0.9) / 0.1 : 0;
+
               const backgroundOpacity = Math.max(0, 1 - backgroundFadeStart);
               word.style.backgroundColor = `rgba(${wordHighlightBgColor}, ${backgroundOpacity})`;
 
-              const textRevealThreshold = 1;
+              const textRevealThreshold = 0.9;
               const textRevealProgress =
                 wordProgress >= textRevealThreshold
                   ? (wordProgress - textRevealThreshold) /
                     (1 - textRevealThreshold)
                   : 0;
-
               wordText.style.opacity = Math.pow(textRevealProgress, 0.5);
             } else {
               const reverseProgress = (progress - 0.7) / 0.3;
               word.style.opacity = 1;
               const targetTextOpacity = 1;
 
-              const reverseOverlapWords = 5;
+              const reverseOverlapsWords = 5;
               const reverseWordStart = index / totalWords;
               const reverseWordEnd =
-                reverseWordStart + reverseOverlapWords / totalWords;
-
+                reverseWordStart + reverseOverlapsWords / totalWords;
               const reverseTimelineScale =
                 1 /
-                Math.min(
+                Math.max(
                   1,
                   (totalWords - 1) / totalWords +
-                    reverseOverlapWords / totalWords
+                    reverseOverlapsWords / totalWords
                 );
 
               const reverseAdjustedStart =
@@ -159,12 +161,9 @@ const App = () => {
                   ? 1
                   : (reverseProgress - reverseAdjustedStart) / reverseDuration;
 
-              if (reverseWordProgress > 0) {
+              if (reverseProgress > 0) {
                 wordText.style.opacity =
                   targetTextOpacity * (1 - reverseWordProgress);
-                  word.style.backgroundColor = `rgba(${wordHighlightBgColor}.  ${reverseWordProgress})`;
-              }else {
-                wordText.style.opacity = targetTextOpacity;
                 word.style.backgroundColor = `rgba(${wordHighlightBgColor}, 0)`;
               }
             }
@@ -189,12 +188,20 @@ const App = () => {
         </div>
       </section>
       <section
-        ref={(el) => (animateTextContainers.current[0] = el)}
+        ref={(el) => {
+          if (el && !animateTextContainers.current.includes(el)) {
+            animateTextContainers.current.push(el);
+          }
+        }}
         className="about animate-text-container"
       >
         <div className="copy-container">
           <div
-            ref={(el) => (paragraphRef.current[0] = el)}
+            ref={(el) => {
+              if (el && !paragraphRef.current.includes(el)) {
+                paragraphRef.current.push(el);
+              }
+            }}
             className="animate-text"
           >
             <p>
@@ -212,7 +219,11 @@ const App = () => {
         </div>
       </section>
       <section
-        ref={(el) => (animateTextContainers.current[1] = el)}
+        ref={(el) => {
+          if (el && !animateTextContainers.current.includes(el)) {
+            animateTextContainers.current.push(el);
+          }
+        }}
         className="cta"
       >
         <div className="copy-container">
@@ -222,12 +233,20 @@ const App = () => {
         </div>
       </section>
       <section
-        ref={(el) => (animateTextContainers.current[2] = el)}
+        ref={(el) => {
+          if (el && !animateTextContainers.current.includes(el)) {
+            animateTextContainers.current.push(el);
+          }
+        }}
         className="features animate-text-container"
       >
         <div className="copy-container">
           <div
-            ref={(el) => (paragraphRef.current[1] = el)}
+            ref={(el) => {
+              if (el && !paragraphRef.current.includes(el)) {
+                paragraphRef.current.push(el);
+              }
+            }}
             className="animate-text"
           >
             <p>
@@ -245,7 +264,11 @@ const App = () => {
         </div>
       </section>
       <section
-        ref={(el) => (animateTextContainers.current[3] = el)}
+        ref={(el) => {
+          if (el && !animateTextContainers.current.includes(el)) {
+            animateTextContainers.current.push(el);
+          }
+        }}
         className="outro"
       >
         <div className="copy-container">

@@ -75,7 +75,7 @@ section {
   will-change: background-color, opacity;
 }
 
-.animate-text .word .keyword-wrapper {
+.animate-text .word.keyword-wrapper {
   margin: 0 0.4rem 0.2rem 0.2rem;
 }
 
@@ -105,22 +105,22 @@ section {
   z-index: -1;
 }
 
-.animate-text .word span.keyword.Frontend::before,
-.animate-text .word span.keyword.Engineer::before,
-.animate-text .word span.keyword.JavaScript::before,
-.animate-text .word span.keyword.Next.js::before,
-.animate-text .word span.keyword.Node.js::before {
+.animate-text .word span.keyword.frontend::before,
+.animate-text .word span.keyword.engineer::before,
+.animate-text .word span.keyword.javaScript::before,
+.animate-text .word span.keyword.next.js::before,
+.animate-text .word span.keyword.node.js::before {
   background-color: #7a78ff;
 }
 
-.animate-text .word span.keyword.Federal::before,
-.animate-text .word span.keyword.University::before,
-.animate-text .word span.keyword.Technology::before,
-.animate-text .word span.keyword.TypeScript::before {
+.animate-text .word span.keyword.federal::before,
+.animate-text .word span.keyword.university::before,
+.animate-text .word span.keyword.technology::before,
+.animate-text .word span.keyword.typeScript::before {
   background-color: #fe6d38;
 }
 
-.animate-text .word span.keyword.TypeScript::before {
+.animate-text .word span.keyword.typeScript::before {
   background-color: #c6fe69;
 }
 
@@ -144,6 +144,7 @@ section {
   }
 
   .animate-text .word {
+    display: inline-block;
     margin-right: 0.1rem;
     margin-bottom: 0.15rem;
     padding: 0.1rem 0.2rem;
